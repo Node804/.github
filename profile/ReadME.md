@@ -1,30 +1,35 @@
 # Node804
 
-**MCP servers and utilities for real-world IT operations.**
+**Practical tools for IT operations and AI-assisted development.**
 
-We build [Model Context Protocol](https://modelcontextprotocol.io) servers that let AI assistants work safely inside enterprise infrastructure — firewalls, ticketing systems, monitoring, backups — with the guardrails an operations team actually needs.
+We build open-source software for the work we do: managing infrastructure, keeping operational context close at hand, and making coding agents easier to guide and verify.
 
-## Design principles
-
-Every project here follows the same conventions, so learning one means knowing them all:
-
-- 🔒 **Default deny.** Permission modes (`read` / `standard` / `full` / `admin`) gate which tools even exist. A misconfigured server falls back to read-only — tools above the active mode are never registered, so the AI can't see them, let alone call them.
-- 📝 **Audit everything.** Every tool call is logged as JSON-lines with timing, outcome, and sanitized arguments — sensitive keys redacted before they ever hit disk.
-- 🪙 **Token-lean responses.** Tools return the fields an AI actually reasons over, with consistent `verbose`, `fields`, `limit`, `offset`, and `pattern` parameters everywhere. Less context burned, faster answers, lower cost.
-- 🔐 **TLS verified by default.** With first-class support for internal PKI and custom CA bundles, because that's what enterprise networks look like.
+Our projects span [Model Context Protocol](https://modelcontextprotocol.io) servers, a Windows operations workspace, and a framework for developing software with AI agents. The common thread is practical control: clear permissions, useful defaults, and evidence you can inspect.
 
 ## Projects
 
-| Repo | What it does |
+| Project | What it does |
 |---|---|
-| [`node804-mcp-toolkit`](https://github.com/Node804/node804-mcp-toolkit) | The shared foundation — RBAC tool gating, audit logging, response shaping, and TLS config used by every MCP server in the suite |
-| `node804-panos-mcp` | Palo Alto Networks firewall management (PAN-OS and Panorama) |
-| `node804-freshservice-mcp` | Freshservice ITSM — tickets, changes, assets |
+| [Agent804](https://github.com/Node804/Agent804) | A framework and skills for reliable work with coding agents: repository instructions, acceptance criteria, runnable checks, independent review, and recorded evidence. Currently in public preview. |
+| [Trapdor](https://github.com/Node804/trapdor) | A dropdown workspace for Windows that brings terminal sessions, Markdown runbooks, Git status, clipboard history, and command snippets together, one hotkey away. |
+| [node804-mcp-toolkit](https://github.com/Node804/node804-mcp-toolkit) | Shared utilities for permission-based tool gating, structured audit logging, response shaping, and TLS configuration. |
+| [node804-panos-mcp](https://github.com/Node804/node804-panos-mcp) | MCP server for Palo Alto Networks PAN-OS firewalls and Panorama. |
+| [node804-freshservice-mcp](https://github.com/Node804/node804-freshservice-mcp) | MCP server for Freshservice ITSM, covering tickets, changes, and assets. |
+| [node804-hpe-msa-mcp](https://github.com/Node804/node804-hpe-msa) | Read-only MCP server for HPE MSA Gen5 and Gen6 storage arrays, with health, capacity, hardware, and SAN visibility. |
+| [node804-claude-code-mcp](https://github.com/Node804/node804-claude-code-mcp) | MCP server for exploring local Claude Code projects, sessions, and transcripts, with full-text search and usage analytics. |
 
-## What's next
+## How we build
 
-The same patterns are coming to more of the IT operations stack — network monitoring, backup infrastructure, and other utilities that ops teams live in every day. Watch this space.
+- **Permissions before actions.** Infrastructure tools should expose only the capabilities explicitly allowed. Read-only access is a useful starting point; write access should be deliberate.
+- **Evidence over assurances.** Audit logs make tool activity inspectable. Runnable checks and independent review make software changes easier to assess.
+- **Useful context, less noise.** Focused responses help assistants work efficiently. Runbooks and workspace tools keep the information an operator needs within reach.
+- **Defaults that fit real environments.** TLS verification, internal PKI support, and configurable access controls belong in the foundation.
+- **People own the decisions.** Agents can help investigate, implement, and verify. People remain responsible for permissions, review, and approval.
+
+## Follow the work
+
+Visit [node804.com](https://node804.com) for project details, development notes, and writing about IT operations, homelabs, and working with AI agents.
 
 ---
 
-*Built by IT operators, for IT operators — tools we run against our own production infrastructure.*
+*Built by IT operators, for the work in front of us.*
